@@ -11,7 +11,11 @@ type Feedback = {
     source: string;
   };
 
-export default function FeedbackList(feedbacks: Feedback[]) {
+  type FeedbackListProps = {
+    feedbacks: Feedback[];
+  };
+
+export default function FeedbackList({feedbacks}: FeedbackListProps) {
 
   return (
     <div className="space-y-4">
