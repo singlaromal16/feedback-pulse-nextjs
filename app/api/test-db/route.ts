@@ -19,7 +19,7 @@ export async function GET() {
   let timeout: ReturnType<typeof setTimeout> | undefined;
 
   try {
-    console.log("1. Starting MongoDB connection...");
+    console.log("1. Starting MongoDB connection... ......");
 
     await Promise.race([
       client.connect(),
