@@ -3,7 +3,15 @@
 
 import { useEffect, useState } from "react";
 
-export default function FeedbackList({feedbacks}) {
+type Feedback = {
+    _id: string;
+    customer_name: string;
+    message: string;
+    rating: number;
+    source: string;
+  };
+
+export default function FeedbackList({feedbacks}: Feedback[]) {
 
   return (
     <div className="space-y-4">
