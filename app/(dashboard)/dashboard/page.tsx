@@ -13,6 +13,7 @@ type Feedback = {
   message: string;
   rating: number;
   source: string;
+  created_at: Date;
 };
 
 export default function Dashboard() {
