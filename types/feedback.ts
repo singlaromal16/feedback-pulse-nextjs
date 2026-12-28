@@ -11,6 +11,7 @@ export type FeedbackSource =
   | "support";
 
 export interface Feedback {
+  _id: string;
   customer_name: string;
   message: string;
   rating: number;
