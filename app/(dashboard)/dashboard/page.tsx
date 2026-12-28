@@ -6,42 +6,52 @@ import { MessageSquare, ThumbsUp, MinusCircle, ThumbsDown } from "lucide-react";
 import FeedbackForm from "@/components/feedback/FeedbackForm";
 import StatsCard from "@/components/dashboard/StatsCard";
 import FeedbackList from "@/components/feedback/FeedbackList";
+import {Feedback} from "@/types/feedback";
+import { useFeedbackStore } from "@/store/feedbackStore";
 
-type Feedback = {
-  _id: string;
-  customer_name: string;
-  message: string;
-  rating: number;
-  source: string;
-  created_at: Date;
-};
+// type Feedback = {
+//   _id: string;
+//   customer_name: string;
+//   message: string;
+//   rating: number;
+//   source: string;
+//   created_at: Date;
+// };
 
 export default function Dashboard() {
-  const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
+  // const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(true);
+  const feedbacks = useFeedbackStore((state) => state.feedbacks);
+  const loading = useFeedbackStore((state) => state.loading);
+  const fetchFeedback = useFeedbackStore((state) => state.fetchFeedback);
 
-  useEffect(() => {
-    const fetchFeedback = async () => {
-      try {
-        const response = await fetch("/api/feedback", {
-          cache: "no-store",
-        });
+  // useEffect(() => {
+  //   const fetchFeedback = async () => {
+  //     try {
+  //       const response = await fetch("/api/feedback", {
+  //         cache: "no-store",
+  //       });
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch feedback");
-        }
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch feedback");
+  //       }
 
-        const result = await response.json();
-        setFeedbacks(result.feedback || []);
-      } catch (error) {
-        console.error("Error fetching feedback:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       const result = await response.json();
+  //       setFeedbacks(result.feedback || []);
+  //     } catch (error) {
+  //       console.error("Error fetching feedback:", error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    fetchFeedback();
-  }, []);
+  //   fetchFeedback();
+  // }, []);
+
+
+  useEffect(()=>{
+     fetchFeedback();
+  }, [fetchFeedback])
 
   const totalFeedback = feedbacks.length;
 

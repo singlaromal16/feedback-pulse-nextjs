@@ -14,7 +14,7 @@ export interface Feedback {
   customer_name: string;
   message: string;
   rating: number;
-  sentiment: Sentiment;
+  sentiment?: Sentiment;
   source: FeedbackSource;
   created_at: Date;
   updated_at?: Date;

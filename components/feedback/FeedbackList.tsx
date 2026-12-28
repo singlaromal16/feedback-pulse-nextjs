@@ -3,14 +3,16 @@
 
 import { useEffect, useState } from "react";
 
-type Feedback = {
-    _id: string;
-    customer_name: string;
-    message: string;
-    rating: number;
-    source: string;
-    created_at: Date;
-  };
+import { Feedback } from "@/types/feedback";
+
+// type Feedback = {
+//     _id: string;
+//     customer_name: string;
+//     message: string;
+//     rating: number;
+//     source: string;
+//     created_at: Date;
+//   };
 
   type FeedbackListProps = {
     feedbacks: Feedback[];

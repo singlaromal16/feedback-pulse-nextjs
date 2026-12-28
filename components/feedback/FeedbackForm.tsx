@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useFeedbackStore } from "@/store/feedbackStore";
 
 export default function FeedbackForm() {
   const [customerName, setCustomerName] = useState("");
@@ -10,6 +11,8 @@ export default function FeedbackForm() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const addFeedback = useFeedbackStore((state) => state.addFeedback);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,8 +40,9 @@ export default function FeedbackForm() {
         throw new Error(result.error || "Failed to create feedback");
       }
 
+      addFeedback(result.feedback);
       // Temporary success message
-      alert("Feedback created successfully!");
+      // alert("Feedback created successfully!");
 
       // Reset form
       setCustomerName("");
