@@ -20,7 +20,7 @@ import { useFeedbackStore } from "@/store/feedbackStore";
 
 export default function Dashboard() {
   // const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const feedbacks = useFeedbackStore((state) => state.feedbacks);
   const loading = useFeedbackStore((state) => state.loading);
   const fetchFeedback = useFeedbackStore((state) => state.fetchFeedback);
