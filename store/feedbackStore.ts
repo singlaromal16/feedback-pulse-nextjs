@@ -10,7 +10,7 @@ type FeedbackStore = {
     addFeedback :  (feedback : Feedback) => void;
     setLoading: (loading : boolean) => void;
     setError: (error : string | null) => void;
-    fetchFeebacks : () => Promise<void>;
+    fetchFeedbacks : () => Promise<void>;
 }
 
 
