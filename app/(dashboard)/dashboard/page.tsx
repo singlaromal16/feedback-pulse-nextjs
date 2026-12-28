@@ -23,7 +23,7 @@ export default function Dashboard() {
   // const [loading, setLoading] = useState(true);
   const feedbacks = useFeedbackStore((state) => state.feedbacks);
   const loading = useFeedbackStore((state) => state.loading);
-  const fetchFeedback = useFeedbackStore((state) => state.fetchFeedback);
+  const fetchFeedbacks = useFeedbackStore((state) => state.fetchFeedbacks);
 
   // useEffect(() => {
   //   const fetchFeedback = async () => {
@@ -50,8 +50,8 @@ export default function Dashboard() {
 
 
   useEffect(()=>{
-     fetchFeedback();
-  }, [fetchFeedback])
+    fetchFeedbacks();
+  }, [fetchFeedbacks])
 
   const totalFeedback = feedbacks.length;
 
